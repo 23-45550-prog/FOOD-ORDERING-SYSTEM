@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - Jollibee</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/user.css">
+    <style>
+        /* Status tracking styles */
+        .status-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            text-align: center;
+            flex: 1;
+            transition: all 0.3s ease;
+        }
+
+        .status-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 60%;
+            width: 80%;
+            height: 3px;
+            background: #ddd;
+            z-index: 0;
+            transition: background-color 0.5s ease;
+        }
+
+        .status-step.active:not(:last-child)::after {
+            background: #28a745;
+        }
+
+        .status-step.active .status-icon {
+            background: #28a745;
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+        }
+
+        .status-step.current .status-icon {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1.1);
+                box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+            }
+            50% {
+                transform: scale(1.2);
+                box-shadow: 0 2px 12px rgba(40, 167, 69, 0.5);
+            }
+            100% {
+                transform: scale(1.1);
+                box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+            }
+        }
+
+        .status-icon {
+            width: 50px;
+            height: 50px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .demo-badge {
+            background: #28a745;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .tracking-note {
+            color: #28a745;
+            font-weight: bold;
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            background: #d4edda;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .order-info {
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        .order-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .status-info {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .status {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        .status.pending { background: #ffeeba; color: #856404; }
+        .status.processing { background: #b8daff; color: #004085; }
+        .status.cooking { background: #c3e6cb; color: #155724; }
+        .status.out { background: #bee5eb; color: #0c5460; }
+        .status.delivered { background: #d4edda; color: #155724; }
+        
+        .payment-info, .delivery-details, .rider-info {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        .payment-info h3, .delivery-details h3, .rider-info h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        .paid {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .unpaid {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .notes {
+            font-style: italic;
+            color: #6c757d;
+            margin-top: 0.5rem;
+        }
+        .order-card {
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .order-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        /* Status Steps Styling */
+        .status-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            text-align: center;
+            flex: 1;
+            transition: all 0.3s ease;
+        }
+
+        .status-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 60%;
+            width: 80%;
+            height: 3px;
+            background: #ddd;
+            z-index: 0;
+            transition: background-color 0.5s ease;
+        }
+
+        .status-step.active:not(:last-child)::after {
+            background: #28a745;
+        }
+
+        .status-step.active .status-icon {
+            background: #28a745;
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+        }
+
+        .status-step.current .status-icon {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1.1);
+                box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+            }
+            50% {
+                transform: scale(1.2);
+                box-shadow: 0 2px 12px rgba(40, 167, 69, 0.5);
+            }
+            100% {
+                transform: scale(1.1);
+                box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+            }
+        }
+
+        .status-icon {
+            width: 50px;
+            height: 50px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+            display: flex;
+            align-items: center;
+        }
+        .order-card p {
+            margin: 0.5rem 0;
+            color: #666;
+        }
+        .order-card a.btn-primary {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: var(--jollibee-red);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .order-status {
+            display: flex;
+            justify-content: space-between;
+            padding: 2rem 1rem;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 8px;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <nav class="user-nav">
+        <div class="nav-content">
+            <img src="../../assets/images/logo.png" alt="Jollibee Logo" class="nav-logo">
+            <ul>
+                <li><a href="dashboard.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="cart.html">Cart <span id="cartCount" class="cart-count">0</span></a></li>
+                <li><a href="track-order.html" class="active">Track Order</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="user-main">
+        <h1>Track Your Order</h1>
+        
+        <div class="order-tracking">
+            <div id="orderDetails">
+                <!-- Order details will be displayed here -->
+                <div class="order-tracking-info" style="display:none;">
+                    No order found.<br>
+                    <a href="menu.html" class="track-order-btn">Browse Menu</a>
+                </div>
+            </div>
+            
+            <div class="order-status" id="orderStatus">
+                <div class="status-step" data-status="Pending">
+                    <div class="status-icon">1</div>
+                    <p>Order Placed</p>
+                </div>
+                <div class="status-step" data-status="Cooking">
+                    <div class="status-icon">2</div>
+                    <p>Cooking</p>
+                </div>
+                <div class="status-step" data-status="Out for Delivery">
+                    <div class="status-icon">3</div>
+                    <p>Out for Delivery</p>
+                </div>
+                <div class="status-step" data-status="Delivered">
+                    <div class="status-icon">4</div>
+                    <p>Delivered</p>
+                </div>
+            </div>
+            
+            <div id="orderItems">
+                <!-- Order items will be displayed here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../data/menu.js"></script>
+    <script src="../../assets/js/track-order.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <script>
+        if (window.utils && typeof window.utils.setupLogoSync === 'function') {
+            window.utils.setupLogoSync('.nav-logo');
+        }
+    </script>
+</body>
+</html>

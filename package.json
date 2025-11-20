@@ -1,0 +1,11 @@
+{
+  "name": "jollibebe-demo",
+  "version": "0.1.0",
+  "description": "Local demo app tests",
+  "scripts": {
+    "test": "node tests/test-payment-flow.js"
+  },
+  "devDependencies": {
+    "jsdom": "^22.1.0"
+  }
+}

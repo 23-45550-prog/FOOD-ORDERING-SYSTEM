@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Jollibee</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/shared.css">
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <nav class="admin-nav">
+            <img src="../../assets/images/logo.png" alt="Jollibee Logo" class="nav-logo">
+            <ul>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="manage-menu.html">Manage Menu</a></li>
+                <li><a href="manage-users.html">Manage Users</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </nav>
+        
+        <main class="admin-main">
+            <h1>Admin Dashboard</h1>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3>Total Orders</h3>
+                    <p id="totalOrders">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Menu Items</h3>
+                    <p id="totalMenuItems">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Users</h3>
+                    <p id="totalUsers">0</p>
+                </div>
+            </div>
+            
+            <div class="recent-orders">
+                <h2>Recent Orders</h2>
+                <table id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Orders will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../data/menu.js"></script>
+    <script src="../../assets/js/admin.js"></script>
+    <script>
+        if (window.utils && typeof window.utils.setupLogoSync === 'function') {
+            window.utils.setupLogoSync('.nav-logo');
+        }
+    </script>
+    <script src="../../assets/js/bg-detect.js"></script>
+</body>
+</html>

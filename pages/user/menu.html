@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Jollibee</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/user.css">
+</head>
+<body>
+    <nav class="user-nav">
+        <div class="nav-content">
+            <img src="../../assets/images/logo.png" alt="Jollibee Logo" class="nav-logo">
+            <ul>
+                <li><a href="dashboard.html">Home</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><a href="cart.html">Cart <span id="cartCount" class="cart-count">0</span></a></li>
+                <li><a href="track-order.html">Track Order</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="user-main">
+        <h1>Our Menu</h1>
+        
+        <div id="menuCategories">
+            <!-- Menu categories will be dynamically generated here -->
+        </div>
+    </main>
+
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../data/menu.js"></script>
+    <script src="../../assets/js/user.js"></script>
+    <script src="../../assets/js/menu.js"></script>
+    <script>
+        // Ensure logo stays synchronized on this page
+        if (window.utils && typeof window.utils.setupLogoSync === 'function') {
+            window.utils.setupLogoSync('.nav-logo');
+        }
+    </script>
+</body>
+</html>

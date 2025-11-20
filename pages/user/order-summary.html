@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Summary - Jollibee</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/user.css">
+    <link rel="stylesheet" href="../../assets/css/payment.css">
+    <link rel="stylesheet" href="../../assets/css/payment-processing.css">
+    <style>
+        #codForm { display: none; }
+        #codForm.active { display: block; }
+        .cod-details {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .form-field {
+            flex: 1;
+        }
+        .form-field label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-field input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        /* Success Screen Styles */
+        .success-screen {
+            padding: 2rem;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .checkmark-circle {
+            width: 80px;
+            height: 80px;
+            background: #4CAF50;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+        .checkmark {
+            color: white;
+            font-size: 2.5rem;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .success-screen h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .order-details {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem auto;
+            max-width: 500px;
+            text-align: left;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .detail-section {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+        }
+        .detail-section h5 {
+            margin: 0 0 0.8rem 0;
+            color: #2c3e50;
+        }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+        .price-row.total {
+            font-weight: bold;
+            color: #2c3e50;
+            border-top: 1px solid #dee2e6;
+            padding-top: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .demo-label {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .action-buttons button {
+            min-width: 150px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="user-nav">
+        <div class="nav-content">
+            <img src="../../assets/images/logo.png" alt="Jollibee Logo" class="nav-logo">
+            <ul>
+                <li><a href="dashboard.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="cart.html">Cart <span id="cartCount" class="cart-count">0</span></a></li>
+                <li><a href="track-order.html">Track Order</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main class="user-main">
+        <h1>Order Summary</h1>
+        <div id="orderSummaryContainer" class="cart-container">
+            <!-- Order summary will be rendered here -->
+        </div>
+        <div class="payment-actions" style="margin-top:2rem;">
+            <button id="backToCartBtn" class="btn btn-secondary">Back to Cart</button>
+            <button id="proceedToPaymentBtn" class="btn btn-primary">Proceed to Payment</button>
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="payment-modal" style="display: none;">
+        <div class="payment-modal-content">
+            <button class="modal-close" onclick="closePaymentModal()">&times;</button>
+            <h2>Select Payment Method</h2>
+            <!-- Payment Method Selection -->
+            <div id="paymentMethodSelection">
+                <div class="payment-options">
+                        <div class="payment-option" onclick="selectPaymentMethod('cash')">
+                            <img src="../../assets/images/payments/cod.svg" alt="Cash on Delivery" width="64" height="64">
+                            <span>Cash on Delivery</span>
+                        </div>
+                        <div class="payment-option" onclick="selectPaymentMethod('gcash')">
+                            <img src="../../assets/images/payments/gcash.svg" alt="GCash" width="64" height="64">
+                            <span>GCash</span>
+                        </div>
+                        <div class="payment-option" onclick="selectPaymentMethod('card')">
+                            <img src="../../assets/images/payments/debit.svg" alt="Credit/Debit Card" width="64" height="64">
+                            <span>Credit/Debit Card</span>
+                        </div>
+            </div>
+            </div>
+
+            <!-- Payment Details Forms -->
+            <div id="paymentForms">
+                <!-- COD Form -->
+                <form id="codForm" style="display: none;" class="payment-details-form">
+                    <h3>Delivery Details</h3>
+                    <p class="form-subtitle">Please provide delivery information for Cash on Delivery</p>
+                    
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label>Receiver's Name *</label>
+                            <input type="text" id="codName" required placeholder="Full name">
+                        </div>
+                        <div class="form-field">
+                            <label>Contact Number *</label>
+                            <input type="tel" id="codPhone" required placeholder="Phone number">
+                        </div>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label>Delivery Address *</label>
+                        <input type="text" id="codAddress" required placeholder="Complete delivery address">
+                    </div>
+                    
+                    <div class="form-field">
+                        <label>Additional Notes (Optional)</label>
+                        <input type="text" id="codNotes" placeholder="Landmark, delivery instructions, etc.">
+                    </div>
+
+                    <div class="payment-actions">
+                        <div class="demo-section" style="margin-bottom: 1rem; padding: 0.75rem; background: #f5f5f5; border-radius: 6px;">
+                            <div style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #666;">
+                                Need test data? Click below to fill with demo delivery details
+                            </div>
+                            <button type="button" id="useCodDemoData" class="btn btn-secondary">
+                                <span style="margin-right: 0.5rem;">📝</span> Use Demo Data
+                            </button>
+                        </div>
+                        <div class="primary-actions">
+                            <button type="button" class="btn btn-secondary" onclick="goBackToPaymentMethods()">Back</button>
+                            <button type="submit" class="btn btn-primary">Place Order</button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Credit Card Form -->
+                <form id="cardForm" style="display: none;" class="payment-details-form">
+                    <h3>Card Payment</h3>
+                    <p class="form-subtitle">Enter your credit/debit card details</p>
+                    
+                    <div class="payment-field card-field">
+                        <label>Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required />
+                    </div>
+                    <div class="payment-field-group card-field">
+                        <div class="payment-field">
+                            <label>Expiry</label>
+                            <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required />
+                        </div>
+                        <div class="payment-field">
+                            <label>CVV</label>
+                            <input type="text" id="cardCvv" placeholder="123" maxlength="3" required />
+                        </div>
+                    </div>
+                    
+                    <div class="payment-actions">
+                        <div class="demo-section" style="margin-bottom: 1rem; padding: 0.75rem; background: #f5f5f5; border-radius: 6px;">
+                            <div style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #666;">
+                                Need test data? Click below to fill with demo card details
+                            </div>
+                            <button type="button" onclick="useTestPayment()" class="btn btn-secondary">
+                                <span style="margin-right: 0.5rem;">💳</span> Use Demo Card
+                            </button>
+                        </div>
+                        <div class="primary-actions">
+                            <button type="button" class="btn btn-secondary" onclick="goBackToPaymentMethods()">Back</button>
+                            <button type="submit" class="btn btn-primary">Place Order</button>
+                        </div>
+                    </div>
+                </form>
+                
+                <!-- GCash Form -->
+                <form id="gcashForm" style="display: none;" class="payment-details-form">
+                    <h3>GCash Payment</h3>
+                    <p class="form-subtitle">Enter your GCash mobile number</p>
+                    
+                    <div class="payment-field">
+                        <label>GCash Number</label>
+                        <input type="text" id="gcashNumber" placeholder="09XX XXX XXXX" maxlength="11" required />
+                    </div>
+                    
+                    <div class="payment-actions">
+                        <div class="demo-section" style="margin-bottom: 1rem; padding: 0.75rem; background: #f5f5f5; border-radius: 6px;">
+                            <div style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #666;">
+                                Need test data? Click below to fill with demo GCash details
+                            </div>
+                            <button type="button" onclick="useTestPayment()" class="btn btn-secondary">
+                                <span style="margin-right: 0.5rem;">📱</span> Use Demo GCash
+                            </button>
+                        </div>
+                        <div class="primary-actions">
+                            <button type="button" class="btn btn-secondary" onclick="goBackToPaymentMethods()">Back</button>
+                            <button type="submit" class="btn btn-primary">Place Order</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="demo-payment" style="margin-top:1rem;text-align:center;padding-top:1rem;border-top:1px solid #eee;">
+                <button type="button" class="btn btn-demo" onclick="useTestPayment()">Use Demo Payment Data</button>
+                <small style="display:block;margin-top:0.5rem;color:#666;">Click to pre-fill with test payment data</small>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../assets/js/toast.js"></script>
+    <script src="../../data/menu.js"></script>
+    <script src="../../assets/js/user.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <script src="../../assets/js/order-summary.js"></script>
+    <script>
+        if (window.utils && typeof window.utils.setupLogoSync === 'function') {
+            window.utils.setupLogoSync('.nav-logo');
+        }
+    </script>
+</body>
+</html>

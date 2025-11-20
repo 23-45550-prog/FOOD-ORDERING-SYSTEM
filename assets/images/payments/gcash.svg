@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="16" y="6" width="32" height="52" rx="4" fill="#e6f7ff" stroke="#cceeff" />
+  <rect x="22" y="10" width="20" height="36" rx="2" fill="#ffffff" />
+  <circle cx="32" cy="46" r="2.5" fill="#cceeff" />
+  <text x="32" y="30" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#0099cc">G</text>
+</svg>

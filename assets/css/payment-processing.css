@@ -1,0 +1,177 @@
+/* Payment Processing UI */
+.payment-processing {
+    text-align: center;
+    padding: 2rem 1rem;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.processing-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid var(--jollibee-red);
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.payment-processing h3 {
+    color: var(--text-dark);
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.payment-processing p {
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.processing-steps {
+    max-width: 300px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.processing-steps .step {
+    padding: 0.8rem;
+    color: #666;
+    position: relative;
+    padding-left: 2rem;
+    transition: all 0.3s ease;
+}
+
+.processing-steps .step:before {
+    content: "○";
+    position: absolute;
+    left: 0;
+    color: #999;
+}
+
+.processing-steps .step.completed {
+    color: var(--text-dark);
+}
+
+.processing-steps .step.completed:before {
+    content: "✓";
+    color: #4CAF50;
+}
+
+/* Success Animation */
+.success-animation {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    position: relative;
+}
+
+.success-animation .checkmark {
+    font-size: 3rem;
+    color: #4CAF50;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: checkmarkDrop 0.5s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+@keyframes checkmarkDrop {
+    from { 
+        transform: translate(-50%, -150%) scale(0);
+        opacity: 0;
+    }
+    50% { 
+        transform: translate(-50%, -10%) scale(1.2);
+    }
+    to { 
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+.success-screen {
+    text-align: center;
+    padding: 2rem 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.success-screen .checkmark-circle {
+    width: 80px;
+    height: 80px;
+    background: #4CAF50;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    position: relative;
+    animation: scaleIn 0.5s ease-out;
+}
+
+.success-screen .checkmark {
+    color: white;
+    font-size: 2.5rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.success-screen h3 {
+    color: #2c3e50;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.order-details {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin: 1.5rem auto;
+    max-width: 500px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.order-details .detail {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.order-details .detail:last-child {
+    border-bottom: none;
+}
+
+.order-details .detail span:first-child {
+    color: #666;
+}
+
+.order-details .detail span:last-child {
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Additional responsive styles */
+@media (max-width: 480px) {
+    .payment-processing {
+        padding: 1.5rem 0.5rem;
+    }
+    
+    .processing-steps {
+        max-width: 100%;
+    }
+    
+    .order-details {
+        margin: 1rem -0.5rem;
+        border-radius: 0;
+    }
+}

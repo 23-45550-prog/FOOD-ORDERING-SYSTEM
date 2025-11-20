@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Jollibee</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/user.css">
+</head>
+<body>
+    <nav class="user-nav">
+        <div class="nav-content">
+            <img src="../../assets/images/logo.png" alt="Jollibee Logo" class="nav-logo">
+            <ul>
+                <li><a href="dashboard.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="cart.html" class="active">Cart <span id="cartCount" class="cart-count">0</span></a></li>
+                <li><a href="track-order.html">Track Order</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="user-main">
+        <h1>Your Cart</h1>
+        
+        <div id="cartContainer" class="cart-container">
+            <div id="cartItems">
+                <!-- Cart items will be displayed here -->
+                <div class="cart-empty-message" style="display:none;">
+                    Your cart is empty.<br>
+                    <button class="browse-menu-btn" style="display:block;margin:1.5rem auto 0 auto;">Browse Menu</button>
+                </div>
+            </div>
+            
+            <div class="cart-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-item">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-item">
+                    <span>Tax (10%):</span>
+                    <span id="tax">$0.00</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total:</span>
+                    <span id="total">$0.00</span>
+                </div>
+                <button id="checkoutBtn" class="btn-primary" onclick="checkout()">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../data/menu.js"></script>
+    <script src="../../assets/js/user.js"></script>
+    <script src="../../assets/js/cart.js"></script>
+    <script src="../../assets/js/ui.js"></script>
+    <!-- Payment modal container -->
+    <div id="paymentModal" class="payment-modal" style="display:none;">
+        <div class="payment-modal-content">
+            <button id="closePaymentModal" class="modal-close">×</button>
+            <h2>Choose Payment Method</h2>
+            <div class="payment-options">
+                     <label><input type="radio" name="paymentMethod" value="COD" checked> Cash on Delivery</label>
+                     <img src="../../assets/images/payments/cod.svg" alt="Cash on Delivery" style="width:50px;height:50px;">
+                     <label><input type="radio" name="paymentMethod" value="GCash"> GCash</label>
+                     <img src="../../assets/images/payments/gcash.svg" alt="GCash" style="width:50px;height:50px;">
+                     <label><input type="radio" name="paymentMethod" value="Card"> Credit / Debit Card</label>
+                     <img src="../../assets/images/payments/debit.svg" alt="Credit / Debit Card" style="width:50px;height:50px;">
+            </div>
+            <form id="paymentForm">
+                <div id="paymentFields">
+                    <!-- dynamic fields inserted here (GCash number or card fields) -->
+                </div>
+                <div class="payment-actions">
+                    <button type="button" id="confirmPaymentBtn" class="btn-primary">Confirm Payment</button>
+                    <button type="button" id="cancelPaymentBtn" class="btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        if (window.utils && typeof window.utils.setupLogoSync === 'function') {
+            window.utils.setupLogoSync('.nav-logo');
+        }
+    </script>
+</body>
+</html>

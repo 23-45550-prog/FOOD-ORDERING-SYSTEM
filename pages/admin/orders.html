@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders Management - Admin</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <link rel="stylesheet" href="../../assets/css/admin.css" />
+</head>
+<body>
+  <div class="admin-container">
+    <nav class="admin-nav">
+      <img src="../../assets/images/logo.png" alt="Jollibee Logo" class="nav-logo" />
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="manage-menu.html">Manage Menu</a></li>
+        <li><a href="manage-users.html">Manage Users</a></li>
+        <li><a href="orders.html" class="active">Orders</a></li>
+        <li><a href="#" id="logoutBtn">Logout</a></li>
+      </ul>
+    </nav>
+
+    <main class="admin-main">
+      <h1>Orders Management</h1>
+
+      <div class="orders-controls">
+        <label for="filterStatus">Filter by status:</label>
+        <select id="filterStatus">
+          <option value="all">All</option>
+          <option value="Pending">Pending</option>
+          <option value="Cooking">Cooking</option>
+          <option value="Out for Delivery">Out for Delivery</option>
+          <option value="Delivered">Delivered</option>
+        </select>
+
+        <label for="assignDelivery">Assign delivery person:</label>
+        <select id="assignDelivery">
+          <option value="">-- Select Delivery Person --</option>
+        </select>
+
+        <button id="assignBtn" class="btn btn-primary">Assign</button>
+
+        <label for="bulkStatus">Bulk update status:</label>
+        <select id="bulkStatus">
+          <option value="">-- Select Status --</option>
+          <option value="Pending">Pending</option>
+          <option value="Cooking">Cooking</option>
+          <option value="Out for Delivery">Out for Delivery</option>
+          <option value="Delivered">Delivered</option>
+        </select>
+        <button id="bulkUpdateBtn" class="btn btn-primary">Apply to Selected</button>
+      </div>
+
+      <div class="orders-table">
+        <table>
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="selectAll" /></th>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Delivery Person</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTbody">
+            <!-- Orders injected here -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="../../assets/js/utils.js"></script>
+  <script src="../../data/menu.js"></script>
+  <script src="../../assets/js/admin.js"></script>
+  <script src="../../assets/js/orders-management.js"></script>
+  <script>
+    if (window.utils && typeof window.utils.setupLogoSync === 'function') {
+      window.utils.setupLogoSync('.nav-logo');
+    }
+  </script>
+</body>
+</html>

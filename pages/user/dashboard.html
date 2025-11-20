@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Jollibee</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/shared.css">
+    <link rel="stylesheet" href="../../assets/css/user.css">
+</head>
+<body class="dashboard-bg">
+    <nav class="user-nav">
+        <div class="nav-content">
+            <img src="../../assets/images/logo.png" alt="Jollibee Logo" class="nav-logo">
+            <ul>
+                <li><a href="dashboard.html" class="active">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="cart.html">Cart <span id="cartCount" class="cart-count">0</span></a></li>
+                <li><a href="track-order.html">Track Order</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="user-main">
+        <div class="welcome-banner">
+            <h1>Welcome to Jollibee!</h1>
+            <p>Experience the joy of Filipino fast-food</p>
+        </div>
+
+        <div class="category-grid">
+            <div class="category-card" onclick="location.href='menu.html#Chicken'">
+                <img id="cat-Chicken" src="../../assets/images/menu/category-chicken.jpg" alt="Chicken">
+                <h3>Chicken</h3>
+            </div>
+            <div class="category-card" onclick="location.href='menu.html#Burger'">
+                <img id="cat-Burger" src="../../assets/images/menu/category-burger.jpg" alt="Burger">
+                <h3>Burger</h3>
+            </div>
+            <div class="category-card" onclick="location.href='menu.html#Pasta'">
+                <img id="cat-Pasta" src="../../assets/images/menu/category-pasta.jpg" alt="Pasta">
+                <h3>Pasta</h3>
+            </div>
+            <div class="category-card" onclick="location.href='menu.html#Sides'">
+                <img id="cat-Sides" src="../../assets/images/menu/category-sides.jpg" alt="Sides">
+                <h3>Sides</h3>
+            </div>
+        </div>
+
+        <div class="recent-orders">
+            <h2>Your Recent Orders</h2>
+            <div id="recentOrdersList">
+                <!-- Recent orders will be populated here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="../../assets/js/utils.js"></script>
+    <script>
+        if (window.utils && typeof window.utils.setupLogoSync === 'function') {
+            window.utils.setupLogoSync('.nav-logo');
+        }
+    </script>
+    <script src="../../assets/js/bg-detect.js"></script>
+    <script src="../../data/menu.js"></script>
+    <script src="../../assets/js/user.js"></script>
+    <script>
+        // Replace category images with a representative menu item image when available
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const menu = getMenu();
+                const categories = ['Chicken','Burger','Pasta','Sides'];
+                categories.forEach(cat => {
+                    const items = menu.filter(i => i.category === cat);
+                    if (items && items.length) {
+                        // pick the first item as representative
+                        const item = items[0];
+                        const stored = window.utils.getImageFromStorage('menuItem', item.id);
+                        const el = document.getElementById('cat-' + cat);
+                        if (el && stored && stored.data) {
+                            el.src = stored.data;
+                        }
+                    }
+                });
+            } catch (err) {
+                console.error('Error setting category images:', err);
+            }
+        });
+    </script>
+</body>
+</html>
